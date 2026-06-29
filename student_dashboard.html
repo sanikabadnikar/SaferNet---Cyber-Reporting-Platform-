@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | SIT Student Portal{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Top Greeting Banner -->
+    <div class="row mb-4">
+        <div class="col-12 animated-fade-in-up">
+            <div class="glass-card p-4 d-flex flex-wrap justify-content-between align-items-center" style="border-left: 5px solid var(--primary-color);">
+                <div>
+                    <h3 class="fw-bold mb-1"><i class="fas fa-user-graduate text-primary me-2"></i> Hello, {{ session.get('name') }}!</h3>
+                    <p class="text-muted mb-0 small"><strong class="text-secondary">PRN:</strong> {{ session.get('prn') }} | Sharad Institute of Technology Anti-Ragging Cell</p>
+                </div>
+                <div class="mt-3 mt-md-0">
+                    <a href="{{ url_for('submit_complaint') }}" class="btn btn-sit-secondary"><i class="fas fa-plus me-1"></i> Report New Incident</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards Section -->
+    <div class="row g-4 mb-5 animated-fade-in-up" style="animation-delay: 0.1s;">
+        <!-- Card 1 -->
+        <div class="col-md-4">
+            <div class="glass-card stat-card total h-100">
+                <div class="stat-icon-circle stat-icon-blue">
+                    <i class="fas fa-file-invoice"></i>
+                </div>
+                <h6 class="text-muted fw-semibold uppercase small">Total Reports</h6>
+                <h2 class="fw-bold mb-0 text-primary">{{ total_reports }}</h2>
+            </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="col-md-4">
+            <div class="glass-card stat-card pending h-100">
+                <div class="stat-icon-circle stat-icon-orange">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h6 class="text-muted fw-semibold uppercase small">Pending Resolution</h6>
+                <h2 class="fw-bold mb-0 text-warning">{{ pending_reports }}</h2>
+            </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="col-md-4">
+            <div class="glass-card stat-card resolved h-100">
+                <div class="stat-icon-circle stat-icon-green">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h6 class="text-muted fw-semibold uppercase small">Resolved Cases</h6>
+                <h2 class="fw-bold mb-0 text-success">{{ resolved_reports }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complaint Submissions History Table -->
+    <div class="row animated-fade-in-up" style="animation-delay: 0.2s;">
+        <div class="col-12">
+            <div class="glass-card p-4">
+                <h4 class="fw-bold mb-4"><i class="fas fa-history text-muted me-2"></i> Incident History Log</h4>
+                
+                {% if not complaints %}
+                    <div class="text-center py-5">
+                        <div class="text-muted fs-1 mb-3"><i class="fas fa-folder-open"></i></div>
+                        <h5 class="fw-semibold">No complaints filed yet</h5>
+                        <p class="text-muted small">If you have experienced or witnessed any ragging incidents on campus, please report them immediately.</p>
+                        <a href="{{ url_for('submit_complaint') }}" class="btn btn-sit-primary mt-2"><i class="fas fa-paper-plane me-1"></i> File a Complaint</a>
+                    </div>
+                {% else %}
+                    <div class="table-responsive">
+                        <table class="table table-hover table-glass align-middle text-start">
+                            <thead>
+                                <tr>
+                                    <th scope="col" style="width: 80px;">ID</th>
+                                    <th scope="col">Incident Details</th>
+                                    <th scope="col">Incident Location</th>
+                                    <th scope="col">Date Filed</th>
+                                    <th scope="col" style="width: 140px;">Status</th>
+                                    <th scope="col" style="text-align: right; width: 120px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in complaints %}
+                                    <tr data-status="{{ item.status }}" data-location="{{ item.location or 'N/A' }}">
+                                        <td><strong>#{{ item.id }}</strong></td>
+                                        <td>
+                                            <div class="fw-semibold text-truncate" style="max-width: 250px;">{{ item.title }}</div>
+                                            <small class="text-muted d-block text-truncate" style="max-width: 250px;">{{ item.description }}</small>
+                                        </td>
+                                        <td>{{ item.location or 'N/A' }}</td>
+                                        <td>{{ item.date }}</td>
+                                        <td>
+                                            {% if item.status == 'Submitted' %}
+                                                <span class="badge badge-submitted rounded-pill px-3 py-1"><i class="fas fa-envelope me-1"></i> Submitted</span>
+                                            {% elif item.status == 'Under Review' %}
+                                                <span class="badge badge-review rounded-pill px-3 py-1"><i class="fas fa-spinner fa-spin me-1"></i> Reviewing</span>
+                                            {% else %}
+                                                <span class="badge badge-resolved rounded-pill px-3 py-1"><i class="fas fa-check me-1"></i> Resolved</span>
+                                            {% endif %}
+                                            {% if item.anonymous == 1 %}
+                                                <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle rounded-pill px-2" style="font-size: 9px;"><i class="fas fa-user-secret"></i> Anon</span>
+                                            {% endif %}
+                                        </td>
+                                        <td style="text-align: right;">
+                                            <button type="button" 
+                                                    class="btn btn-sm btn-outline-primary rounded-pill px-3 view-complaint-btn" 
+                                                    data-bs-toggle="modal" 
+                                                    data-bs-target="#viewComplaintModal"
+                                                    data-id="{{ item.id }}"
+                                                    data-prn="{{ item.prn }}"
+                                                    data-name="{{ session.get('name') }}"
+                                                    data-title="{{ item.title }}"
+                                                    data-description="{{ item.description }}"
+                                                    data-date="{{ item.date }}"
+                                                    data-location="{{ item.location }}"
+                                                    data-file="{{ item.evidence_file }}"
+                                                    data-status="{{ item.status }}"
+                                                    data-anonymous="{{ item.anonymous }}">
+                                                <i class="fas fa-eye me-1"></i> View
+                                            </button>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Detailed Modal View for Complaints -->
+<div class="modal fade" id="viewComplaintModal" tabindex="-1" aria-labelledby="viewComplaintModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content glass-card border border-light-subtle shadow-lg">
+            
+            <div class="modal-header border-bottom border-light-subtle">
+                <h5 class="modal-title fw-bold" id="viewComplaintModalLabel"><i class="fas fa-file-invoice text-primary me-2"></i> Case Details - #<span id="view-cid"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            
+            <div class="modal-body py-4">
+                <div class="row g-4">
+                    <!-- Text Info Column -->
+                    <div class="col-md-7">
+                        <div class="mb-3">
+                            <span id="view-status" class="badge rounded-pill px-3 py-1"></span>
+                        </div>
+                        <h4 class="fw-bold mb-3" id="view-title"></h4>
+                        <div class="p-3 bg-opacity-25 bg-secondary rounded mb-3">
+                            <h6 class="fw-bold text-muted small uppercase mb-1">Description</h6>
+                            <p class="mb-0 text-break small" id="view-desc" style="white-space: pre-wrap; line-height: 1.5;"></p>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-6">
+                                <h6 class="fw-bold text-muted small uppercase mb-1">Incident Date</h6>
+                                <p class="mb-0 text-muted" id="view-date"></p>
+                            </div>
+                            <div class="col-6">
+                                <h6 class="fw-bold text-muted small uppercase mb-1">Location</h6>
+                                <p class="mb-0 text-muted" id="view-loc"></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Evidence / File View Column -->
+                    <div class="col-md-5">
+                        <div class="glass-card p-3 border border-secondary-subtle">
+                            <h6 class="fw-bold mb-2"><i class="fas fa-user-shield text-warning me-2"></i> Privacy Status</h6>
+                            <div class="small mb-3 text-muted">
+                                Only authorized staff of the SIT Anti-Ragging committee can review this complaint. No other student can see this log.
+                            </div>
+                            
+                            <!-- File block -->
+                            <div id="view-file-block" class="d-none">
+                                <h6 class="fw-bold mb-2"><i class="fas fa-paperclip text-primary me-2"></i> Uploaded Evidence</h6>
+                                <div id="view-file-preview" class="mb-3 text-center"></div>
+                                <div class="d-grid">
+                                    <a href="#" id="view-file-download" class="btn btn-sm btn-sit-primary"><i class="fas fa-download me-1"></i> Download File</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer border-top border-light-subtle">
+                <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

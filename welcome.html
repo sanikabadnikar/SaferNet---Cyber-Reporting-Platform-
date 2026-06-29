@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome | SIT Anti-Ragging Reporting System{% endblock %}
+
+{% block content %}
+<div class="container welcome-hero">
+    <div class="row align-items-center">
+        <!-- Hero Text Block -->
+        <div class="col-lg-6 animated-fade-in-up">
+            <span class="badge bg-danger-subtle text-danger px-3 py-2 rounded-pill fw-semibold mb-3 border border-danger-subtle"><i class="fas fa-gavel me-1"></i> Zero Tolerance Campus</span>
+            <h1 class="hero-title">
+                SIT <br>
+                <span class="hero-accent">Anti-Ragging</span> <br>
+                Reporting System
+            </h1>
+            <p class="hero-subtitle">
+                Sharad Institute of Technology is dedicated to providing a safe, friendly, and respectful learning environment. Submit complaints securely, privately, and track resolution timelines with full administrative accountability.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+                <a href="{{ url_for('login') }}" class="btn btn-sit-primary btn-lg px-4"><i class="fas fa-sign-in-alt me-2"></i> Get Started</a>
+                <a href="#features-section" class="btn btn-sit-outline btn-lg px-4"><i class="fas fa-info-circle me-2"></i> Learn More</a>
+            </div>
+        </div>
+        
+        <!-- Animated Brand Card (Right side) -->
+        <div class="col-lg-6 mt-5 mt-lg-0 text-center d-flex justify-content-center animated-fade-in-up" style="animation-delay: 0.2s;">
+            <div class="glass-card p-5" style="max-width: 400px; transform: rotate(1deg); box-shadow: var(--glass-shadow);">
+                <img src="{{ url_for('static', filename='assets/logo.svg') }}" alt="SIT Emblem" class="img-fluid mb-4" style="height: 180px;">
+                <h4 class="fw-bold mb-2">Sharad Institute <br> of Technology</h4>
+                <p class="text-muted small">Ichalkaranji, Maharashtra</p>
+                <hr class="my-4 border-secondary-subtle">
+                <div class="d-flex justify-content-around text-start">
+                    <div>
+                        <h5 class="fw-bold mb-0 text-primary"><i class="fas fa-lock text-warning me-1"></i> 100%</h5>
+                        <small class="text-muted" style="font-size: 11px;">Confidential</small>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-0 text-primary"><i class="fas fa-shield-alt text-warning me-1"></i> Direct</h5>
+                        <small class="text-muted" style="font-size: 11px;">Admin Review</small>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-0 text-primary"><i class="fas fa-clock text-warning me-1"></i> Quick</h5>
+                        <small class="text-muted" style="font-size: 11px;">Action Plan</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Overview Cards Section -->
+<section id="features-section" class="py-5 bg-opacity-25 bg-secondary-subtle mt-5">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-2">How It Works</h2>
+            <p class="text-muted">A structured, secure channel to keep our campus safe.</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Card 1 -->
+            <div class="col-md-4">
+                <div class="glass-card p-4 h-100 text-center">
+                    <div class="stat-icon-circle stat-icon-blue mx-auto mb-3">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h5 class="fw-bold">Confidential Logging</h5>
+                    <p class="text-muted small mb-0">Secure login with your PRN credentials ensures that only you and the administrative teacher can see details of your complaints.</p>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="col-md-4">
+                <div class="glass-card p-4 h-100 text-center">
+                    <div class="stat-icon-circle stat-icon-orange mx-auto mb-3">
+                        <i class="fas fa-mask"></i>
+                    </div>
+                    <h5 class="fw-bold">Anonymous Submission</h5>
+                    <p class="text-muted small mb-0">Toggle the Anonymous flag to hide your name and identity details from the dashboard log, submitting report details completely privately.</p>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="col-md-4">
+                <div class="glass-card p-4 h-100 text-center">
+                    <div class="stat-icon-circle stat-icon-green mx-auto mb-3">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h5 class="fw-bold">Real-time Tracking</h5>
+                    <p class="text-muted small mb-0">Track the resolution phase of your case in real-time. Statuses change from "Submitted" to "Under Review" and "Resolved" once action completes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

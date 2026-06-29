@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Report Ragging Incident | SIT Anti-Ragging System{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10 animated-fade-in-up">
+            <div class="glass-card p-5">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="stat-icon-circle stat-icon-orange me-3">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div>
+                        <h3 class="fw-bold mb-1">Report Ragging Incident</h3>
+                        <p class="text-muted mb-0 small">SIT Anti-Ragging Cell confidential reporting portal</p>
+                    </div>
+                </div>
+
+                <hr class="mb-4 border-secondary-subtle">
+
+                <form action="{{ url_for('submit_complaint') }}" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+                    
+                    <!-- Incident Title -->
+                    <div class="mb-4">
+                        <label for="title" class="form-label fw-semibold">Incident Title <span class="text-danger">*</span></label>
+                        <input type="text" name="title" id="title" class="form-control form-glass-input" placeholder="Summarize the incident (e.g. Verbal harassment near workshop)" required>
+                        <div class="invalid-feedback">Please provide an incident title.</div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-4">
+                        <label for="description" class="form-label fw-semibold">Complaint Description <span class="text-danger">*</span></label>
+                        <textarea name="description" id="description" rows="5" class="form-control form-glass-input" placeholder="Provide full chronological details of the incident. Mention names of individuals involved if known." required></textarea>
+                        <div class="invalid-feedback">Please describe the incident in detail.</div>
+                    </div>
+
+                    <!-- Incident Date and Location -->
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="date" class="form-label fw-semibold">Date of Incident <span class="text-danger">*</span></label>
+                            <input type="date" name="date" id="date" class="form-control form-glass-input" required>
+                            <div class="invalid-feedback">Please select the incident date.</div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="location" class="form-label fw-semibold">Location <span class="text-danger">*</span></label>
+                            <input type="text" name="location" id="location" class="form-control form-glass-input" placeholder="e.g. Mechanical Lab, Hostel Block B, Canteen" required>
+                            <div class="invalid-feedback">Please specify the location.</div>
+                        </div>
+                    </div>
+
+                    <!-- Drag and Drop Supporting Evidence -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Upload Supporting Evidence <span class="text-muted">(Optional)</span></label>
+                        <p class="text-muted small mb-2">Supported formats: Images, Videos, PDF, DOCX, TXT, ZIP (Max 100MB)</p>
+                        
+                        <!-- Drag Area Box -->
+                        <div class="upload-drag-area" id="drag-area">
+                            <input type="file" name="evidence" id="evidence-file-input" class="d-none">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h5 class="fw-bold mb-1">Drag & Drop files here</h5>
+                            <p class="text-muted small mb-0">or click to browse from device</p>
+                        </div>
+                        
+                        <!-- Progress Indicator -->
+                        <div class="progress mt-3 d-none" id="upload-progress-container" style="height: 18px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-warning" id="upload-progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+                        </div>
+                        
+                        <!-- Preview Thumbnails -->
+                        <div id="preview-container" class="upload-preview-container"></div>
+                    </div>
+
+                    <!-- Confidential Toggle Switch -->
+                    <div class="glass-card p-3 mb-4 d-flex align-items-center justify-content-between" style="border-left: 4px solid var(--secondary-color);">
+                        <div class="me-3">
+                            <h6 class="fw-bold mb-1"><i class="fas fa-user-secret me-2 text-warning"></i> Anonymous Reporting</h6>
+                            <p class="text-muted mb-0" style="font-size: 11px;">If enabled, your name and PRN will be masked as "Anonymous" on the teacher's complaint dashboard log.</p>
+                        </div>
+                        <div class="form-check form-switch fs-4 mb-0">
+                            <input class="form-check-input" type="checkbox" name="anonymous" id="anonymous" value="1">
+                        </div>
+                    </div>
+
+                    <!-- Submission buttons -->
+                    <div class="d-flex justify-content-end gap-3">
+                        <button type="reset" class="btn btn-sit-outline px-4" onclick="document.getElementById('preview-container').innerHTML = '';"><i class="fas fa-undo me-1"></i> Reset</button>
+                        <button type="submit" class="btn btn-sit-secondary px-5"><i class="fas fa-paper-plane me-1"></i> Submit Complaint</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Form bootstrap standard submit validation
+    (function () {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms).forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+                form.classList.add('was-validated')
+            }, false)
+        })
+    })()
+</script>
+{% endblock %}

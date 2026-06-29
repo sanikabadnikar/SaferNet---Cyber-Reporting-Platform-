@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Student Registration | SIT Anti-Ragging System{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6 animated-fade-in-up">
+            <div class="glass-card p-5">
+                <div class="text-center mb-4">
+                    <img src="{{ url_for('static', filename='assets/logo.svg') }}" alt="SIT Logo" class="mb-3" style="height: 80px;">
+                    <h3 class="fw-bold">Student Registration</h3>
+                    <p class="text-muted small">Register to log confidential complaints securely</p>
+                </div>
+                
+                <form action="{{ url_for('register') }}" method="POST" id="registrationForm" class="needs-validation" novalidate>
+                    <!-- Full Name -->
+                    <div class="mb-4">
+                        <label for="name" class="form-label">Full Name <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="fas fa-user"></i></span>
+                            <input type="text" name="name" id="name" class="form-control form-glass-input border-start-0" placeholder="Enter Full Name" required>
+                        </div>
+                        <div class="invalid-feedback">Full Name is required.</div>
+                    </div>
+
+                    <!-- PRN Number -->
+                    <div class="mb-4">
+                        <label for="prn" class="form-label">PRN Number <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="fas fa-id-card"></i></span>
+                            <input type="text" name="prn" id="prn" class="form-control form-glass-input border-start-0" placeholder="Enter PRN (e.g. 23110015)" required>
+                        </div>
+                        <div class="invalid-feedback">PRN Number is required.</div>
+                    </div>
+
+                    <!-- Email & Mobile -->
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="fas fa-envelope"></i></span>
+                                <input type="email" name="email" id="email" class="form-control form-glass-input border-start-0" placeholder="name@domain.com" required>
+                            </div>
+                            <div class="invalid-feedback">Valid Email is required.</div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="mobile" class="form-label">Mobile Number <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="fas fa-phone"></i></span>
+                                <input type="tel" name="mobile" id="mobile" class="form-control form-glass-input border-start-0" placeholder="10-digit mobile" pattern="[0-9]{10}" required>
+                            </div>
+                            <div class="invalid-feedback">Valid 10-digit mobile number is required.</div>
+                        </div>
+                    </div>
+
+                    <!-- Password Inputs -->
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+                            <div class="password-toggle-wrapper">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="fas fa-lock"></i></span>
+                                    <input type="password" name="password" id="password" class="form-control form-glass-input border-start-0" placeholder="Min. 6 chars" minlength="6" required>
+                                    <button type="button" class="password-toggle-btn border-start-0" data-target="password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="invalid-feedback">Password of at least 6 characters is required.</div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <label for="confirm_password" class="form-label">Confirm Password <span class="text-danger">*</span></label>
+                            <div class="password-toggle-wrapper">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="fas fa-lock"></i></span>
+                                    <input type="password" name="confirm_password" id="confirm_password" class="form-control form-glass-input border-start-0" placeholder="Repeat Password" required>
+                                    <button type="button" class="password-toggle-btn border-start-0" data-target="confirm_password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="invalid-feedback" id="confirm-pass-feedback">Please match the passwords.</div>
+                        </div>
+                    </div>
+
+                    <!-- Action Button -->
+                    <div class="d-grid mb-4">
+                        <button type="submit" class="btn btn-sit-secondary btn-lg"><i class="fas fa-user-plus me-2"></i> Register Student</button>
+                    </div>
+                </form>
+                
+                <hr class="my-4 border-secondary-subtle">
+                
+                <div class="text-center">
+                    <p class="mb-0 text-muted small">Already have an account? <a href="{{ url_for('login') }}" class="text-decoration-none fw-bold text-primary">Log In Here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Validation matches helper
+    const regForm = document.getElementById('registrationForm');
+    const pass = document.getElementById('password');
+    const cpass = document.getElementById('confirm_password');
+    const cpassFeedback = document.getElementById('confirm-pass-feedback');
+
+    regForm.addEventListener('submit', function(e) {
+        if (pass.value !== cpass.value) {
+            e.preventDefault();
+            e.stopPropagation();
+            cpass.setCustomValidity("Passwords do not match");
+            cpassFeedback.textContent = "Passwords do not match!";
+            cpassFeedback.style.display = 'block';
+        } else {
+            cpass.setCustomValidity("");
+        }
+
+        if (!regForm.checkValidity()) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        regForm.classList.add('was-validated');
+    }, false);
+
+    cpass.addEventListener('input', function() {
+        if (pass.value === cpass.value) {
+            cpass.setCustomValidity("");
+            cpassFeedback.style.display = 'none';
+        }
+    });
+</script>
+{% endblock %}
